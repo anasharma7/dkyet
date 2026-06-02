@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "xp": { "level": 3, "label": "allocated", "current": 46, "max": 196 },
+  "stats": { "items": 7, "signals": 224, "views": 324 },
+  "signalSpike": {
+    "id": "spike-1",
+    "prompt": "OpenAI is reportedly building an autonomous red-team agent that can chain exploits without human approval. Security researchers are split: breakthrough for defense, or dangerous precedent?",
+    "source": "The Register",
+    "options": [
+      { "id": "progress", "label": "Progress — AI is better", "tone": "progress" },
+      { "id": "danger", "label": "Dangerous precedent", "tone": "danger" },
+      { "id": "oversight", "label": "Needs real oversight", "tone": "caution" },
+      { "id": "job", "label": "I just want my job", "tone": "neutral" }
+    ]
+  },
+  "items": [
+    {
+      "id": "h1",
+      "type": "headline",
+      "title": "OpenAI building autonomous red-team agent that chains exploits",
+      "url": "https://www.theregister.com/",
+      "source": "The Register",
+      "category": "AI",
+      "pulse": "hot",
+      "tags": ["AI", "SECURITY"],
+      "createdAt": "2026-06-02T12:00:00Z"
+    },
+    {
+      "id": "h2",
+      "type": "headline",
+      "title": "Palantir wins $178M Army intelligence contract",
+      "url": "https://www.wired.com/",
+      "source": "Wired",
+      "category": "DATA",
+      "pulse": "neutral",
+      "tags": ["DATA"],
+      "createdAt": "2026-06-02T11:30:00Z"
+    },
+    {
+      "id": "h3",
+      "type": "headline",
+      "title": "The case against AI doomerism — a measured counterargument",
+      "url": "https://example.substack.com/p/doomerism",
+      "source": "Prof. Chen · Substack",
+      "category": "OPINION",
+      "pulse": "cool",
+      "tags": ["AI", "OPINION"],
+      "createdAt": "2026-06-02T10:00:00Z"
+    },
+    {
+      "id": "h4",
+      "type": "headline",
+      "title": "EU AI Act enforcement begins — what changes for builders",
+      "url": "https://techcrunch.com/",
+      "source": "TechCrunch",
+      "category": "NEWS",
+      "pulse": "hot",
+      "tags": ["AI", "NEWS"],
+      "createdAt": "2026-06-02T09:00:00Z"
+    },
+    {
+      "id": "h5",
+      "type": "headline",
+      "title": "On sovereignty and the infrastructure stack",
+      "url": "https://example.substack.com/p/sovereignty",
+      "source": "Prof. Martinez · Substack",
+      "category": "ESSAY",
+      "pulse": "cool",
+      "tags": ["SOCIETY", "ESSAY"],
+      "createdAt": "2026-06-01T18:00:00Z"
+    },
+    {
+      "id": "h6",
+      "type": "headline",
+      "title": "CISA advisory: critical RCE in widely deployed edge routers",
+      "url": "https://www.cisa.gov/",
+      "source": "CISA",
+      "category": "REPORT",
+      "pulse": "hot",
+      "tags": ["SECURITY", "REPORT"],
+      "createdAt": "2026-06-01T14:00:00Z"
+    },
+    {
+      "id": "s1",
+      "type": "snippet",
+      "quote": "The question is not whether models will be deployed in critical systems, but whether we have institutions capable of governing that deployment without freezing innovation or abdicating responsibility.",
+      "attribution": "Prof. Chen — \"Institutions for the Model Age\"",
+      "url": "https://example.substack.com/p/institutions",
+      "take": "This frames my skepticism of both accelerationism and pause-ism.",
+      "tags": ["AI", "SOCIETY"],
+      "createdAt": "2026-06-01T12:00:00Z"
+    },
+    {
+      "id": "a1",
+      "type": "audio",
+      "title": "Lecture clip — threat models in distributed systems",
+      "src": "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
+      "duration": "2:14",
+      "take": "Key bit at 1:02 on Byzantine assumptions.",
+      "tags": ["SECURITY", "AUDIO"],
+      "createdAt": "2026-05-30T10:00:00Z"
+    },
+    {
+      "id": "l1",
+      "type": "link",
+      "title": "Why cyber deterrence still fails in practice",
+      "url": "https://example.substack.com/p/deterrence",
+      "source": "Prof. Okonkwo · Substack",
+      "take": "Assign this before our policy seminar.",
+      "tags": ["CYBER", "SECURITY"],
+      "createdAt": "2026-05-28T08:00:00Z"
+    },
+    {
+      "id": "n1",
+      "type": "note",
+      "body": "Canvas thesis: Drudge density + mixed media layers. Headlines are the wire; snippets, audio, and Substack links are the paint.",
+      "tags": ["OPINION"],
+      "createdAt": "2026-05-27T08:00:00Z"
+    }
+  ]
+}
