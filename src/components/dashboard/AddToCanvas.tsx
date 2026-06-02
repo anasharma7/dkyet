@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { CATEGORIES, type AddCanvasPayload, type Category } from "@/types/canvas";
+import type { AddCanvasPayload, Category } from "@/types/canvas";
 
 type Tab = "link" | "audio" | "snippet" | "note";
 
