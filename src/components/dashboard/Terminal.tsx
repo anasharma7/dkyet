@@ -4,11 +4,21 @@ import { useState } from "react";
 
 const HELP = `commands:
   help     — this message
-  clear    — clear terminal
-  stats    — show canvas stats hint
-  reset    — restore seed data (browser)`;
+  clear    — clear terminal output
+  stats    — item / signal / view counts
+  log      — last 5 interactions (see live feed)
+  export   — download canvas JSON
+  reset    — restore seed data`;
 
-export function Terminal({ onReset }: { onReset: () => void }) {
+export function Terminal({
+  onReset,
+  onExport,
+  statsLine,
+}: {
+  onReset: () => void;
+  onExport: () => string;
+  statsLine: string;
+}) {
   const [lines, setLines] = useState<string[]>(["CoreDump v1.0 — type help"]);
   const [input, setInput] = useState("");
 
@@ -20,8 +30,18 @@ export function Terminal({ onReset }: { onReset: () => void }) {
     else if (c === "reset") {
       onReset();
       setLines((l) => [...l, `> ${cmd}`, "canvas reset to seed."]);
-    } else if (c === "stats") {
-      setLines((l) => [...l, `> ${cmd}`, "see footer metrics; items persist in localStorage."]);
+    } else if (c === "stats") setLines((l) => [...l, `> ${cmd}`, statsLine]);
+    else if (c === "export") {
+      const json = onExport();
+      const blob = new Blob([json], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `coredump-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(a.href);
+      setLines((l) => [...l, `> ${cmd}`, "downloaded canvas JSON."]);
+    } else if (c === "log") {
+      setLines((l) => [...l, `> ${cmd}`, "see // live feed panel for full log."]);
     } else setLines((l) => [...l, `> ${cmd}`, `unknown: ${c}. type help.`]);
   };
 
@@ -49,6 +69,7 @@ export function Terminal({ onReset }: { onReset: () => void }) {
           onChange={(e) => setInput(e.target.value)}
           placeholder="type help..."
           className="flex-1 bg-transparent font-mono text-[11px] outline-none"
+          aria-label="Terminal command"
         />
       </form>
     </section>

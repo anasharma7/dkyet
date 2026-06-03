@@ -1,7 +1,10 @@
 {
-  "version": 1,
+  "version": 2,
   "xp": { "level": 3, "label": "allocated", "current": 46, "max": 196 },
   "stats": { "items": 7, "signals": 224, "views": 324 },
+  "pulseVotes": {},
+  "clicker": { "streak": 0 },
+  "interactions": [],
   "signalSpike": {
     "id": "spike-1",
     "prompt": "OpenAI is reportedly building an autonomous red-team agent that can chain exploits without human approval. Security researchers are split: breakthrough for defense, or dangerous precedent?",

@@ -76,16 +76,38 @@ export interface SignalSpike {
   options: { id: string; label: string; tone: "progress" | "danger" | "caution" | "neutral" }[];
 }
 
+export type Interaction =
+  | {
+      id: string;
+      at: string;
+      kind: "vote";
+      spikeId: string;
+      optionId: string;
+      label: string;
+    }
+  | { id: string; at: string; kind: "signal"; amount: number }
+  | { id: string; at: string; kind: "add"; itemType: CanvasItemType; itemId: string; title: string }
+  | { id: string; at: string; kind: "view" };
+
 export interface CanvasData {
   version: number;
   signalSpike: SignalSpike;
   items: CanvasItem[];
   stats: { items: number; signals: number; views: number };
   xp: { level: number; label: string; current: number; max: number };
+  /** Latest pulse vote per spike id */
+  pulseVotes: Record<string, string>;
+  clicker: { streak: number };
+  interactions: Interaction[];
 }
 
 export type AddCanvasPayload =
   | Omit<LinkItem, "id" | "createdAt">
   | Omit<SnippetItem, "id" | "createdAt">
   | Omit<AudioItem, "id" | "createdAt">
-  | Omit<NoteItem, "id" | "createdAt">;
+  | Omit<NoteItem, "id" | "createdAt">
+  | Omit<HeadlineItem, "id" | "createdAt">;
+
+export interface AddItemOptions {
+  alsoHeadline?: boolean;
+}

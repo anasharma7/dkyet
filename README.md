@@ -11,7 +11,11 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-> **Node:** Next.js 16 expects Node `>=20.9.0`. Upgrade if `npm run dev` fails on engine checks.
+> **Node:** Next.js 16 requires Node `>=20.9.0`. Your system Node may be older (e.g. 20.3.0) and **`npm run dev` will exit immediately** — localhost never starts. Fix:
+> ```bash
+> nvm use          # uses .nvmrc (20.19.4)
+> npm run dev
+> ```
 
 ## Add your content
 
@@ -33,7 +37,21 @@ Pulse dots on headlines: `hot` | `cool` | `neutral`.
 
 ### 2. Add from the UI
 
-Use the sidebar (**link**, **audio**, **snippet**, **note**). Items persist in **localStorage** for that browser. Terminal command `reset` restores seed data.
+Use the sidebar tabs:
+
+| Tab | What it does |
+|-----|----------------|
+| **link** | Paste URL → auto-fills title/source from page metadata; optional “also add to headline wire” |
+| **wire** | Add a Drudge-style headline directly |
+| **audio** | Audio clip URL + title |
+| **snippet** | Quote + attribution |
+| **note** | Freeform note |
+
+All clicks and form submits are **validated**, saved to **localStorage**, and logged in the **live feed**. Terminal `export` downloads your full canvas JSON.
+
+**Buttons:** pulse votes (once per spike), signal clicker (ping/burst/flood), tag toggles, and add-to-canvas all update stats + XP and persist.
+
+Run tests: `npm test`
 
 ### 3. Audio files
 
