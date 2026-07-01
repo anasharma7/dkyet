@@ -51,7 +51,9 @@ All clicks and form submits are **validated**, saved to **localStorage**, and lo
 
 **Buttons:** pulse votes (once per spike), signal clicker (ping/burst/flood), tag toggles, and add-to-canvas all update stats + XP and persist.
 
-Run tests: `npm test`
+Run tests: `npm test` (or `npm run test:watch` during development)
+
+Other scripts: `npm run build`, `npm run lint`
 
 ### 3. Audio files
 
