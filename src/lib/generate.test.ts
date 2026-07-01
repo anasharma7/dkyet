@@ -3,6 +3,7 @@ import {
   buildAddPayload,
   hostnameFromUrl,
   inferCategoryFromTags,
+  inferPulseFromTags,
   linkToHeadline,
   validateAddPayload,
 } from "./generate";
@@ -60,5 +61,15 @@ describe("hostnameFromUrl", () => {
 describe("inferCategoryFromTags", () => {
   it("prefers wire categories", () => {
     expect(inferCategoryFromTags(["AI", "NEWS"])).toBe("NEWS");
+  });
+});
+
+describe("inferPulseFromTags", () => {
+  it("marks security topics as hot", () => {
+    expect(inferPulseFromTags(["SECURITY"])).toBe("hot");
+  });
+
+  it("marks essays as cool", () => {
+    expect(inferPulseFromTags(["ESSAY"])).toBe("cool");
   });
 });
